@@ -14,7 +14,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])
         ->name('dashboard');
 
-         // Route::resource('incomes', IncomeController::class);
+          Route::resource('incomes', IncomeController::class);
          
        //  Route::get('/incomes', function () {
   //  return 'Income Route OK';
