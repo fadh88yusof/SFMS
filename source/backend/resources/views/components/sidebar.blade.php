@@ -27,12 +27,10 @@
     Expense
 </a>
 
-        <a href="#"
-           class="block px-6 py-3 hover:bg-slate-700">
-
-            Budget
-
-        </a>
+       <a href="{{ route('budgets.index') }}"
+   class="block py-3 px-4 hover:bg-gray-700">
+    Budget
+</a>
 
         <a href="#"
            class="block px-6 py-3 hover:bg-slate-700">
