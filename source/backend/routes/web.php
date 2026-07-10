@@ -4,6 +4,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\IncomeController;
+use App\Http\Controllers\ExpenseController;
 
 Route::get('/', function () {
     return redirect()->route('dashboard');
@@ -15,6 +16,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->name('dashboard');
 
           Route::resource('incomes', IncomeController::class);
+
+          Route::resource('expenses', ExpenseController::class);
          
        //  Route::get('/incomes', function () {
   //  return 'Income Route OK';

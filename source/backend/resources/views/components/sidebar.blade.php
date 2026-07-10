@@ -22,12 +22,10 @@
 
 </a>
 
-        <a href="#"
-           class="block px-6 py-3 hover:bg-slate-700">
-
-            Expense
-
-        </a>
+       <a href="{{ route('expenses.index') }}"
+   class="block px-6 py-3 hover:bg-slate-700">
+    Expense
+</a>
 
         <a href="#"
            class="block px-6 py-3 hover:bg-slate-700">
