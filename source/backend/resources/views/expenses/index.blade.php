@@ -20,7 +20,7 @@
         </p>
     </div>
 
-    <a href="{{ route('incomes.create') }}"
+    <a href="{{ route('expenses.create') }}"
        class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-lg">
 
         + Add Expense

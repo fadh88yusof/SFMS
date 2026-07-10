@@ -56,9 +56,55 @@
         Recent Transactions
     </h3>
 
-    <p class="text-gray-500 mt-4">
-        No transaction available.
-    </p>
+   @if($recentTransactions->count())
+
+<table class="w-full mt-4">
+
+    <thead>
+
+        <tr class="border-b">
+
+            <th class="text-left py-2">Date</th>
+            <th class="text-left py-2">Description</th>
+            <th class="text-right py-2">Amount</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+    @foreach($recentTransactions as $transaction)
+
+        <tr class="border-b">
+
+            <td class="py-2">
+                {{ \Carbon\Carbon::parse($transaction->income_date)->format('d/m/Y') }}
+            </td>
+
+            <td>
+                {{ $transaction->description }}
+            </td>
+
+            <td class="text-right text-green-600 font-bold">
+                RM {{ number_format($transaction->amount, 2) }}
+            </td>
+
+        </tr>
+
+    @endforeach
+
+    </tbody>
+
+</table>
+
+@else
+
+<p class="text-gray-500 mt-4">
+    No transaction available.
+</p>
+
+@endif
 
 </div>
 

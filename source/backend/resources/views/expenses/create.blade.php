@@ -5,7 +5,7 @@
 <div class="max-w-3xl mx-auto">
 
     <h2 class="text-3xl font-bold mb-6">
-        Add Income
+        Add Expense
     </h2>
 
     <form action="{{ route('expenses.store') }}" method="POST">
@@ -99,7 +99,7 @@
                 <button
                     class="bg-blue-600 text-white px-6 py-3 rounded-lg">
 
-                    Save Income
+                    Save Expense
 
                 </button>
 
