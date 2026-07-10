@@ -9,13 +9,30 @@ use Illuminate\Support\Facades\Auth;
 class BudgetController extends Controller
 {
     public function index()
-    {
-        $budgets = Budget::where('user_id', Auth::id())
-            ->orderBy('category')
-            ->get();
+{
+    $budgets = Budget::where('user_id', Auth::id())
+        ->orderBy('category')
+        ->get();
 
-        return view('budgets.index', compact('budgets'));
+    foreach ($budgets as $budget) {
+
+        $used = \App\Models\Expense::where('user_id', Auth::id())
+            ->where('category', $budget->category)
+            ->whereMonth('expense_date', $budget->month)
+            ->whereYear('expense_date', $budget->year)
+            ->sum('amount');
+
+        $budget->used = $used;
+        $budget->remaining = $budget->budget_amount - $used;
+
+        $budget->percentage =
+            $budget->budget_amount > 0
+            ? round(($used / $budget->budget_amount) * 100)
+            : 0;
     }
+
+    return view('budgets.index', compact('budgets'));
+}
 
     public function create()
     {

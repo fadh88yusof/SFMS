@@ -2,31 +2,36 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Income;
 use App\Models\Expense;
-use Illuminate\Support\Facades\Auth;
+use App\Models\Budget;
 
 class DashboardController extends Controller
 {
     public function index()
-    {
-        $totalIncome = Income::where('user_id', Auth::id())->sum('amount');
+{
+    $totalIncome = Income::where('user_id', auth()->id())
+        ->sum('amount');
 
-        $totalExpense = Expense::where('user_id', Auth::id())->sum('amount');
+    $totalExpense = Expense::where('user_id', auth()->id())
+        ->sum('amount');
 
-        $totalSavings = $totalIncome - $totalExpense;
+    $totalBudget = Budget::where('user_id', auth()->id())
+        ->sum('budget_amount');
 
-        $recentTransactions = Income::where('user_id', Auth::id())
-            ->latest()
-            ->take(5)
-            ->get();
+    $totalSaving = $totalIncome - $totalExpense;
 
-        return view('dashboard', compact(
-            'totalIncome',
-            'totalExpense',
-            'totalSavings',
-            'recentTransactions'
-        ));
-    }
+    $recentTransactions = Income::where('user_id', auth()->id())
+        ->latest()
+        ->take(5)
+        ->get();
+
+    return view('dashboard', compact(
+        'totalIncome',
+        'totalExpense',
+        'totalBudget',
+        'totalSaving',
+        'recentTransactions'
+    ));
+}
 }

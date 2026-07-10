@@ -23,21 +23,21 @@
     <div class="bg-white rounded-lg shadow border p-5">
         <h4 class="text-gray-500 font-semibold">Total Income</h4>
         <p class="text-3xl font-bold text-green-600 mt-3">
-            RM 0.00
+           RM {{ number_format($totalIncome,2) }}
         </p>
     </div>
 
     <div class="bg-white rounded-lg shadow border p-5">
         <h4 class="text-gray-500 font-semibold">Total Expense</h4>
         <p class="text-3xl font-bold text-red-600 mt-3">
-            RM 0.00
+           RM {{ number_format($totalExpense,2) }}
         </p>
     </div>
 
     <div class="bg-white rounded-lg shadow border p-5">
         <h4 class="text-gray-500 font-semibold">Total Savings</h4>
         <p class="text-3xl font-bold text-blue-600 mt-3">
-            RM 0.00
+            RM {{ number_format($totalSaving,2) }}
         </p>
     </div>
 
