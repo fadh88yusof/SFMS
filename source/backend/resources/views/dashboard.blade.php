@@ -90,6 +90,22 @@
 
     </div>
 
+    <div class="bg-white rounded-lg shadow border p-5">
+
+    <h4 class="text-gray-500 font-semibold">
+        📈 Investment ROI
+    </h4>
+
+    <p class="text-3xl font-bold
+        {{ $investmentROI >= 0 ? 'text-green-600' : 'text-red-600' }}
+        mt-3">
+
+        {{ number_format($investmentROI,2) }}%
+
+    </p>
+
+</div>
+
     <!-- Saving Rate -->
 
     <div class="bg-white rounded-lg shadow border p-5">
@@ -103,6 +119,18 @@
         </p>
 
     </div>
+
+    <div class="bg-white rounded-lg shadow border p-5">
+
+    <h4 class="text-gray-500 font-semibold">
+        💼 Total Investment
+    </h4>
+
+    <p class="text-3xl font-bold text-indigo-600 mt-3">
+        RM {{ number_format($totalInvestment,2) }}
+    </p>
+
+</div>
 
 </div>
 

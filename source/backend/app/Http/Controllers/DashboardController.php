@@ -7,6 +7,7 @@ use App\Models\Expense;
 use App\Models\Budget;
 use App\Models\Debt;
 use App\Models\Saving;
+use App\Models\Investment;
 
 class DashboardController extends Controller
 {
@@ -27,12 +28,27 @@ class DashboardController extends Controller
         $totalBudget = Budget::where('user_id', $userId)->sum('budget_amount');
 
         $totalDebt = Debt::where('user_id', $userId)->sum('remaining_balance');
+$totalInvestment = Investment::where('user_id', $userId)
+    ->sum('current_value');
 
+$totalInvestmentCost = Investment::where('user_id', $userId)
+    ->sum('purchase_amount');
+        
         $totalSaving = $totalIncome - $totalExpense;
 
-        $netWorth = $totalSaving - $totalDebt;
+       $netWorth = $totalSaving + $totalInvestment - $totalDebt;
 
         $savingRate = 0;
+
+        $investmentROI = 0;
+
+if ($totalInvestmentCost > 0) {
+
+    $investmentROI =
+        (($totalInvestment - $totalInvestmentCost)
+        / $totalInvestmentCost) * 100;
+
+}
 
         if ($totalIncome > 0) {
             $savingRate = ($totalSaving / $totalIncome) * 100;
@@ -136,7 +152,9 @@ class DashboardController extends Controller
             'totalCurrentSaving',
             'savingGoals',
             'chartLabels',
-            'chartData'
+            'chartData',
+            'totalInvestment',
+            'investmentROI',
         ));
     }
 }
