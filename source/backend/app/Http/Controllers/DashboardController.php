@@ -5,33 +5,112 @@ namespace App\Http\Controllers;
 use App\Models\Income;
 use App\Models\Expense;
 use App\Models\Budget;
+use App\Models\Debt;
 
 class DashboardController extends Controller
 {
     public function index()
-{
-    $totalIncome = Income::where('user_id', auth()->id())
-        ->sum('amount');
+    {
+        $userId = auth()->id();
 
-    $totalExpense = Expense::where('user_id', auth()->id())
-        ->sum('amount');
+        /*
+        |--------------------------------------------------------------------------
+        | Financial Summary
+        |--------------------------------------------------------------------------
+        */
 
-    $totalBudget = Budget::where('user_id', auth()->id())
-        ->sum('budget_amount');
+        $totalIncome = Income::where('user_id', $userId)->sum('amount');
 
-    $totalSaving = $totalIncome - $totalExpense;
+        $totalExpense = Expense::where('user_id', $userId)->sum('amount');
 
-    $recentTransactions = Income::where('user_id', auth()->id())
-        ->latest()
-        ->take(5)
-        ->get();
+        $totalBudget = Budget::where('user_id', $userId)->sum('budget_amount');
 
-    return view('dashboard', compact(
-        'totalIncome',
-        'totalExpense',
-        'totalBudget',
-        'totalSaving',
-        'recentTransactions'
-    ));
-}
+        $totalDebt = Debt::where('user_id', $userId)->sum('remaining_balance');
+
+        $totalSaving = $totalIncome - $totalExpense;
+
+        $netWorth = $totalSaving - $totalDebt;
+
+        $savingRate = 0;
+
+        if ($totalIncome > 0) {
+            $savingRate = ($totalSaving / $totalIncome) * 100;
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | Recent Transactions
+        |--------------------------------------------------------------------------
+        */
+
+        $recentIncome = Income::where('user_id', $userId)
+            ->selectRaw("
+                income_date as transaction_date,
+                description,
+                amount,
+                'Income' as transaction_type
+            ")
+            ->get();
+
+        $recentExpense = Expense::where('user_id', $userId)
+            ->selectRaw("
+                expense_date as transaction_date,
+                description,
+                amount,
+                'Expense' as transaction_type
+            ")
+            ->get();
+
+        $recentTransactions = $recentIncome
+            ->concat($recentExpense)
+            ->sortByDesc('transaction_date')
+            ->take(10);
+
+        /*
+        |--------------------------------------------------------------------------
+        | Upcoming Debts
+        |--------------------------------------------------------------------------
+        */
+
+        $upcomingDebts = Debt::where('user_id', $userId)
+            ->where('status', 'Active')
+            ->orderBy('due_date')
+            ->take(5)
+            ->get();
+
+        /*
+        |--------------------------------------------------------------------------
+        | Active Debts
+        |--------------------------------------------------------------------------
+        */
+
+        $activeDebts = Debt::where('user_id', $userId)
+            ->where('status', 'Active')
+            ->latest()
+            ->take(5)
+            ->get();
+
+
+            $chartLabels = ['Income', 'Expense'];
+
+$chartData = [
+    $totalIncome,
+    $totalExpense
+];
+
+      return view('dashboard', compact(
+    'totalIncome',
+    'totalExpense',
+    'totalBudget',
+    'totalDebt',
+    'totalSaving',
+    'netWorth',
+    'savingRate',
+    'recentTransactions',
+    'upcomingDebts',
+    'activeDebts',
+    'chartLabels',
+    'chartData'
+));
+    }
 }
