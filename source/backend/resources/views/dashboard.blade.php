@@ -416,4 +416,70 @@ new Chart(ctx, {
 
 </script>
 
+<div class="bg-white rounded-lg shadow border p-6 mt-8">
+
+    <h3 class="text-xl font-bold mb-4">
+        🎯 Saving Goals
+    </h3>
+
+    @if($savingGoals->count())
+
+        @foreach($savingGoals as $saving)
+
+            @php
+                $progress = $saving->target_amount > 0
+                    ? ($saving->current_amount / $saving->target_amount) * 100
+                    : 0;
+            @endphp
+
+            <div class="mb-6">
+
+                <div class="flex justify-between mb-2">
+
+                    <span class="font-semibold">
+                        {{ $saving->saving_name }}
+                    </span>
+
+                    <span>
+                        {{ number_format($progress,1) }}%
+                    </span>
+
+                </div>
+
+                <div class="w-full bg-gray-200 rounded-full h-4">
+
+                    <div
+                        class="bg-green-600 h-4 rounded-full"
+                        style="width: {{ min($progress,100) }}%">
+                    </div>
+
+                </div>
+
+                <div class="text-sm text-gray-500 mt-2">
+
+                    RM {{ number_format($saving->current_amount,2) }}
+
+                    /
+
+                    RM {{ number_format($saving->target_amount,2) }}
+
+                </div>
+
+            </div>
+
+        @endforeach
+
+    @else
+
+        <p class="text-gray-500">
+
+            No saving goal available.
+
+        </p>
+
+    @endif
+
+</div>
+
+
 @endsection

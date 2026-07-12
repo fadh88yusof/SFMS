@@ -6,6 +6,7 @@ use App\Models\Income;
 use App\Models\Expense;
 use App\Models\Budget;
 use App\Models\Debt;
+use App\Models\Saving;
 
 class DashboardController extends Controller
 {
@@ -90,27 +91,52 @@ class DashboardController extends Controller
             ->take(5)
             ->get();
 
+        /*
+        |--------------------------------------------------------------------------
+        | Saving Summary
+        |--------------------------------------------------------------------------
+        */
 
-            $chartLabels = ['Income', 'Expense'];
+        $totalSavingTarget = Saving::where('user_id', $userId)
+            ->sum('target_amount');
 
-$chartData = [
-    $totalIncome,
-    $totalExpense
-];
+        $totalCurrentSaving = Saving::where('user_id', $userId)
+            ->sum('current_amount');
 
-      return view('dashboard', compact(
-    'totalIncome',
-    'totalExpense',
-    'totalBudget',
-    'totalDebt',
-    'totalSaving',
-    'netWorth',
-    'savingRate',
-    'recentTransactions',
-    'upcomingDebts',
-    'activeDebts',
-    'chartLabels',
-    'chartData'
-));
+        $savingGoals = Saving::where('user_id', $userId)
+            ->latest()
+            ->take(3)
+            ->get();
+
+        /*
+        |--------------------------------------------------------------------------
+        | Chart
+        |--------------------------------------------------------------------------
+        */
+
+        $chartLabels = ['Income', 'Expense'];
+
+        $chartData = [
+            $totalIncome,
+            $totalExpense
+        ];
+
+        return view('dashboard', compact(
+            'totalIncome',
+            'totalExpense',
+            'totalBudget',
+            'totalDebt',
+            'totalSaving',
+            'netWorth',
+            'savingRate',
+            'recentTransactions',
+            'upcomingDebts',
+            'activeDebts',
+            'totalSavingTarget',
+            'totalCurrentSaving',
+            'savingGoals',
+            'chartLabels',
+            'chartData'
+        ));
     }
 }
