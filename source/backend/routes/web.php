@@ -7,6 +7,8 @@ use App\Http\Controllers\IncomeController;
 use App\Http\Controllers\ExpenseController;
 use App\Http\Controllers\BudgetController;
 use App\Http\Controllers\DebtController;
+use App\Http\Controllers\SavingController;
+
 
 Route::get('/', function () {
     return redirect()->route('dashboard');
@@ -24,6 +26,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
           Route::resource('budgets', BudgetController::class);
 
           Route::resource('debts', DebtController::class);
+
+          Route::resource('savings', SavingController::class);
+
+          
+
+
+          
          
        //  Route::get('/incomes', function () {
   //  return 'Income Route OK';

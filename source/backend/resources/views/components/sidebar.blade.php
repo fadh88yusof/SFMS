@@ -37,12 +37,9 @@
     Debt
 </a>
 
-        <a href="#"
-           class="block px-6 py-3 hover:bg-slate-700">
-
-            Savings
-
-        </a>
+      <a href="{{ route('savings.index') }}">
+    Savings
+</a>
 
         <a href="#"
            class="block px-6 py-3 hover:bg-slate-700">
